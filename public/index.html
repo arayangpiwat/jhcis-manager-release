@@ -1125,13 +1125,13 @@
   <script>
     (function () {
       // 1. ภาพหน้าจอโปรแกรม เลื่อนเองทุก 4 วินาที หยุดเมื่อเอาเมาส์ชี้ กดเลือกเองได้
+      // เครื่องที่ปิดเอฟเฟกต์ของ Windows จะเปลี่ยนภาพทันทีโดยไม่มีจังหวะเลื่อน (ดูใน CSS)
       // เพิ่มภาพ: ใส่ <img> ใน #shot-track และปุ่มใน .shot-tabs ให้จำนวนเท่ากัน
       var shotCard = document.querySelector('.preview-card');
       var shotTrack = document.getElementById('shot-track');
       var shotTabs = Array.prototype.slice.call(document.querySelectorAll('.shot-tab'));
       var shotNow = 0;
       var shotTimer = null;
-      var shotStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function showShot(index) {
         shotNow = (index + shotTabs.length) % shotTabs.length;
@@ -1149,7 +1149,7 @@
 
       function playShots() {
         stopShots();
-        if (!shotStill) shotTimer = setInterval(function () { showShot(shotNow + 1); }, 4000);
+        shotTimer = setInterval(function () { showShot(shotNow + 1); }, 4000);
       }
 
       shotTabs.forEach(function (tab, i) {
