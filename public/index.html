@@ -1,7 +1,1284 @@
 <!DOCTYPE html>
 <html lang="th">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JHCIS Manager</title>
-<h1>JHCIS Manager เร็ว ๆ นี้</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JHCIS Manager — ช่วยติดตั้ง ถอน และสำรองข้อมูล J ให้ง่ายในไม่กี่คลิก</title>
+  <meta name="description" content="โปรแกรม Windows ตัวเล็ก แจกฟรี ช่วยติดตั้ง ถอน สำรอง และตรวจเครื่องสำหรับ JHCIS จบในไม่กี่คลิก">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #115E59;
+      --primary-dark: #0D4743;
+      --bg-start: #D3EFEB;
+      --bg-end: #F2FAF9;
+      --cta: #1E8E3E;
+      --cta-hover: #187533;
+      --warn: #965A00;
+      --warn-bg: #FFF7E6;
+      --warn-border: #F3D19C;
+      --surface: #FFFFFF;
+      --surface-soft: #E9F6F4;
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --border: #CBE3DF;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(17, 94, 89, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans Thai", Tahoma, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-end);
+      line-height: 1.65;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      background: rgba(242, 250, 249, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.98rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn-nav {
+      background: var(--cta);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--cta-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Section 1: Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      padding: 48px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .hero-lead {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+
+    .hero-motto {
+      background: rgba(255, 255, 255, 0.78);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 26px;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--cta);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 1.22rem;
+      font-weight: 700;
+      padding: 16px 34px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(30, 142, 62, 0.28);
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-cta:hover {
+      background: var(--cta-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(30, 142, 62, 0.34);
+    }
+
+    .btn-cta.is-soon,
+    .btn-nav.is-soon {
+      background: #5F7F7B;
+      box-shadow: none;
+      transform: none;
+      cursor: default;
+    }
+
+    .cta-meta {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .download-count {
+      margin-top: 10px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .download-count + .download-count {
+      margin-top: 2px;
+    }
+
+    .version-badge {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Screenshot Viewer */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .shot-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 916 / 566;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .shot-placeholder {
+      text-align: center;
+      color: var(--primary);
+      padding: 20px;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .shot-placeholder small {
+      display: block;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: 0.88rem;
+    }
+
+    .shot-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .shot-tab {
+      border: 1px solid var(--border);
+      background: #F7FCFB;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .shot-tab.active,
+    .shot-tab:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Common Section Styles */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background: #FFFFFF;
+      border-top: 1px solid #E3F0ED;
+      border-bottom: 1px solid #E3F0ED;
+    }
+
+    /* ซ่อนส่วนวิดีโออยู่: สลับสีพื้นของส่วนถัดไปให้ขาวกับเขียวอ่อนยังสลับกัน */
+    #videos[hidden] ~ #coming-soon,
+    #videos[hidden] ~ #faq {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    #videos[hidden] ~ #trust,
+    #videos[hidden] ~ #developer {
+      background: #FFFFFF;
+      border-top: 1px solid #E3F0ED;
+      border-bottom: 1px solid #E3F0ED;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--primary);
+      font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    /* Section 2: Pain Points */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pain-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--warn);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: 0 3px 10px rgba(17, 94, 89, 0.04);
+    }
+
+    .pain-icon {
+      font-size: 1.4rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .pain-item p {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Section 3: 6 Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: #F9FDFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--bg-start);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.22rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Section 4: 3 Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(17, 94, 89, 0.04);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .warn-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-left: 6px solid var(--warn);
+      border-radius: 12px;
+      padding: 18px 22px;
+      color: #5A3600;
+      font-size: 1.05rem;
+    }
+
+    .warn-box strong {
+      color: var(--warn);
+    }
+
+    /* Section 5: Video Placeholders */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .video-card {
+      background: #F4FBF9;
+      border: 1.5px dashed #9AC9C2;
+      border-radius: var(--radius);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--primary);
+    }
+
+    .video-play {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-start);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .video-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .badge-soon {
+      display: inline-block;
+      white-space: nowrap;
+      background: #E6F2F0;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    /* Section 6: Coming Soon */
+    .coming-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .coming-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 3px 10px rgba(17, 94, 89, 0.04);
+    }
+
+    .coming-card h3 {
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+
+    /* Section 7: Trust */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .trust-card {
+      background: #F9FDFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .trust-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .trust-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .trust-card p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    /* Section 8: FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-question:hover {
+      background: #F5FBF9;
+    }
+
+    .faq-arrow {
+      font-size: 1.2rem;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-main);
+      font-size: 1rem;
+      border-top: 1px solid #EAF4F2;
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Section 9: Developer */
+    .dev-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #F9FDFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-wrap {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: linear-gradient(160deg, var(--bg-start) 0%, #FFFFFF 100%);
+      border: 3px solid var(--primary);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(17, 94, 89, 0.14);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .dev-info h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .dev-info p {
+      color: var(--text-main);
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .dev-info .dev-org {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .dev-contact {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--bg-start);
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .dev-contact:hover {
+      background: #BFE5DF;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-end) 0%, var(--bg-start) 100%);
+      padding: 48px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .bottom-cta h2 {
+      color: var(--primary);
+      font-size: 1.65rem;
+      margin-bottom: 18px;
+    }
+
+    /* Section 10: Footer */
+    .site-footer {
+      background: var(--primary-dark);
+      color: #E6F5F3;
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .site-footer p {
+      max-width: 780px;
+      margin: 0 auto 10px;
+      line-height: 1.7;
+    }
+
+    .footer-links a {
+      color: #A7E3DA;
+      text-decoration: underline;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .features-grid,
+      .steps-grid,
+      .video-grid,
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 32px 0 40px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+
+      .pain-grid,
+      .features-grid,
+      .steps-grid,
+      .video-grid,
+      .coming-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dev-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+      }
+
+      .btn-cta {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        JHCIS Manager
+      </a>
+      <ul class="nav-links">
+        <li><a href="#problems">ปัญหาที่พบบ่อย</a></li>
+        <li><a href="#features">ทำอะไรได้บ้าง</a></li>
+        <li><a href="#steps">วิธีใช้</a></li>
+        <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+        <li>
+          <a data-download class="btn-nav is-soon" aria-disabled="true"><span data-download-text>เร็ว ๆ นี้</span></a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tagline">โปรแกรมแจกฟรี สำหรับ Windows</span>
+          <h1>JHCIS Manager</h1>
+          <p class="hero-lead">ช่วยติดตั้ง ถอน สำรอง และตรวจเครื่องสำหรับ JHCIS ให้จบในไม่กี่คลิก</p>
+          <div class="hero-motto">
+            “อยากทำอะไรกับ J ก็เชิญได้เลยตามสบาย 🎵 สำรองข้อมูลก่อนทุกครั้งนะครับ”
+          </div>
+          <a data-download class="btn-cta is-soon" aria-disabled="true"><span data-download-text>เร็ว ๆ นี้</span></a>
+          <p class="download-count" data-download-count hidden></p>
+<p class="download-count" data-install-count hidden></p>
+          <p class="cta-meta">ใช้กับ Windows 10 และ 11 (64 บิต)</p>
+          <p class="version-badge" data-version-badge></p>
+        </div>
+
+        <div class="preview-card">
+          <div class="shot-frame" id="shot-frame">
+            <img
+              id="hero-shot"
+              src="img/install.png"
+              alt="ภาพหน้าจอโปรแกรม JHCIS Manager"
+              data-label="หน้าติดตั้ง"
+              data-file="img/install.png"
+            >
+            <div class="shot-placeholder" id="shot-placeholder" style="display: none;">
+              <span id="shot-placeholder-title">ภาพหน้าจอโปรแกรม: หน้าติดตั้ง</span>
+              <small id="shot-placeholder-file">img/install.png (916 × 566)</small>
+            </div>
+          </div>
+          <div class="shot-tabs" role="tablist" aria-label="เลือกดูภาพหน้าจอโปรแกรม">
+            <button type="button" class="shot-tab active" data-src="img/install.png" data-label="หน้าติดตั้ง">หน้าติดตั้ง</button>
+            <button type="button" class="shot-tab" data-src="img/backup.png" data-label="หน้าสำรองข้อมูล">หน้าสำรองข้อมูล</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ปัญหาที่เจอกันบ่อย -->
+    <section id="problems" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">ปัญหาที่เจอกันบ่อย</h2>
+        <p class="section-subtitle">เรื่องปวดหัวเวลาดูแลโปรแกรม J ที่หลาย รพ.สต. เจอเป็นประจำ</p>
+        <div class="pain-grid">
+          <div class="pain-item">
+            <span class="pain-icon" aria-hidden="true">⚠️</span>
+            <p>ลงใหม่แล้ว error เพราะถอนของเดิมไม่หมด</p>
+          </div>
+          <div class="pain-item">
+            <span class="pain-icon" aria-hidden="true">⚠️</span>
+            <p>ค้างหน้า JHCIS Updater ให้กรอก Proxy</p>
+          </div>
+          <div class="pain-item">
+            <span class="pain-icon" aria-hidden="true">⚠️</span>
+            <p>เครื่องลูกต่อเครื่องแม่ไม่ได้</p>
+          </div>
+          <div class="pain-item">
+            <span class="pain-icon" aria-hidden="true">⚠️</span>
+            <p>ไม่แน่ใจว่าเครื่องขาดอะไร</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ทำอะไรได้บ้าง (6 การ์ด) -->
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">ทำอะไรได้บ้าง</h2>
+        <p class="section-subtitle">รวมงานดูแล JHCIS ที่ต้องทำบ่อย ๆ ไว้ในหน้าเดียว ใช้งานง่าย</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔍</div>
+            <h3>ตรวจเครื่อง</h3>
+            <p>เห็นในหน้าเดียวว่าเครื่องพร้อมใช้ J ไหม เจอปัญหากดแก้ได้</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">💻</div>
+            <h3>ติดตั้ง</h3>
+            <p>ทั้งเครื่องแม่ (Server) และเครื่องลูก (Client) โหลดไฟล์จากเว็บกระทรวงให้เอง</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🧹</div>
+            <h3>ถอน</h3>
+            <p>ถอนให้หมดจริง เครื่อง Server ต้องสำรองข้อมูลก่อนทุกครั้ง</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">💾</div>
+            <h3>สำรองข้อมูล</h3>
+            <p>กดเองได้ ฟรี ตรวจไฟล์ให้ว่าครบ</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📥</div>
+            <h3>นำเข้าข้อมูลเดิม</h3>
+            <p>เอาไฟล์สำรองกลับเข้าเครื่องใหม่ เห็นความคืบหน้าตลอด</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📋</div>
+            <h3>ประวัติ</h3>
+            <p>ดูย้อนหลังได้ว่าใครทำอะไรกับเครื่องเมื่อไร</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. เริ่มใช้ใน 3 ขั้น -->
+    <section id="steps" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">เริ่มใช้ใน 3 ขั้น</h2>
+        <p class="section-subtitle">ไม่ต้องตั้งค่าซับซ้อน ทำตามนี้ได้เลย</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>ดาวน์โหลด</h3>
+            <p>กดปุ่ม “ดาวน์โหลดฟรี” เพื่อโหลดไฟล์ติดตั้งลงเครื่อง</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>เปิดไฟล์แล้วติดตั้ง</h3>
+            <p>ดับเบิลคลิกไฟล์ที่โหลดมา แล้วกดติดตั้งตามขั้นตอน</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>เปิดโปรแกรมแล้วกดปุ่มที่ต้องการ</h3>
+            <p>เลือกตรวจเครื่อง ติดตั้ง ถอน หรือสำรองข้อมูลได้ทันที</p>
+          </div>
+        </div>
+        <div class="warn-box" role="note">
+          <strong>ข้อควรรู้:</strong> ถ้า Windows ขึ้นหน้าต่างสีฟ้า ให้กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. วิดีโอสอนใช้งาน: ซ่อนไว้จนกว่าจะมีคลิปจริง ลบคำว่า hidden เพื่อเปิด สีพื้นสลับให้เอง -->
+    <section id="videos" hidden>
+      <div class="container">
+        <h2 class="section-title">วิดีโอสอนใช้งาน</h2>
+        <p class="section-subtitle">ดูตัวอย่างทีละขั้น ทำตามได้ไม่หลง</p>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-play" aria-hidden="true">▶</div>
+            <h3>ติดตั้ง</h3>
+            <span class="badge-soon">เร็ว ๆ นี้</span>
+          </div>
+          <div class="video-card">
+            <div class="video-play" aria-hidden="true">▶</div>
+            <h3>ถอน</h3>
+            <span class="badge-soon">เร็ว ๆ นี้</span>
+          </div>
+          <div class="video-card">
+            <div class="video-play" aria-hidden="true">▶</div>
+            <h3>สำรองข้อมูล</h3>
+            <span class="badge-soon">เร็ว ๆ นี้</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. กำลังจะมา -->
+    <section id="coming-soon" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">กำลังจะมา</h2>
+        <p class="section-subtitle">ความสามารถเพิ่มเติมที่กำลังพัฒนาอยู่</p>
+        <div class="coming-grid">
+          <div class="coming-card">
+            <h3>สำรองข้อมูลอัตโนมัติ</h3>
+            <span class="badge-soon">เร็ว ๆ นี้</span>
+          </div>
+          <div class="coming-card">
+            <h3>ใช้ J จากนอก รพ.สต. (VPN)</h3>
+            <span class="badge-soon">เร็ว ๆ นี้</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. สบายใจได้ -->
+    <section id="trust">
+      <div class="container">
+        <h2 class="section-title">สบายใจได้</h2>
+        <p class="section-subtitle">ออกแบบมาให้ใช้งานได้อย่างปลอดภัยและโปร่งใส</p>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">✅</div>
+            <h3>ไฟล์ J จากเว็บกระทรวงโดยตรง</h3>
+            <p>โหลดจากเว็บกระทรวงโดยตรง ไม่ได้ดัดแปลง</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">🔒</div>
+            <h3>ไม่ส่งข้อมูลผู้ป่วย</h3>
+            <p>ไม่ส่งข้อมูลผู้ป่วยมาที่ผู้พัฒนา</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">🔄</div>
+            <h3>อัปเดตง่าย</h3>
+            <p>มีรุ่นใหม่ กด “อัปเดตเลย” แล้วโปรแกรมจัดการให้</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. คำถามที่พบบ่อย -->
+    <section id="faq" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">คำถามที่พบบ่อย</h2>
+        <p class="section-subtitle">กดที่คำถามเพื่อดูคำตอบได้เลยครับ</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>เสียเงินไหม?</span>
+              <span class="faq-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="faq-answer">
+              ไม่เสียเงินครับ แจกฟรีให้ใช้งานได้เลย
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ข้อมูลคนไข้จะหายไหม?</span>
+              <span class="faq-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="faq-answer">
+              เครื่อง Server โปรแกรมบังคับสำรองก่อนถอน ส่วนโน้ตบุ๊กหรือเครื่องส่วนตัว ถ้าเลือกไม่สำรอง ข้อมูลในเครื่องนั้นจะถูกลบและกู้คืนไม่ได้
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ใช้กับ Windows 32 บิตได้ไหม?</span>
+              <span class="faq-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="faq-answer">
+              ไม่ได้ครับ ใช้ได้กับ Windows 10 และ 11 แบบ 64 บิตเท่านั้น
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ไม่มีเน็ตใช้ได้ไหม?</span>
+              <span class="faq-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="faq-answer">
+              ใช้ได้ครับ ถ้าจะติดตั้ง J ให้เตรียมไฟล์ติดตั้งของกระทรวงใส่ USB มาก่อน ส่วนเครื่องที่ต่อเน็ต โปรแกรมโหลดให้เอง
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ผู้พัฒนา -->
+    <section id="developer">
+      <div class="container">
+        <h2 class="section-title">ผู้พัฒนา</h2>
+        <div class="dev-card">
+          <div class="avatar-wrap" id="avatar-wrap">
+            <img id="dev-avatar" src="img/avatar.png" alt="รูปผู้พัฒนา จักรพันธ์ อารยางภิวัฒน์">
+            <span id="avatar-fallback" style="display: none;">img/avatar.png</span>
+          </div>
+          <div class="dev-info">
+            <h3>จักรพันธ์ อารยางภิวัฒน์</h3>
+            <p class="dev-org">โปรคอมมีเดีย · procommedia.com</p>
+            <p>“อดีตไอทีสาธารณสุขที่อยู่กับ J มาตั้งแต่ยุค Access จนถึงยุค AI ผ่านร้อนผ่านหนาวกับการลง J แก้ J มานับไม่ถ้วน”</p>
+            <a href="mailto:pcs.gmplus@gmail.com" class="dev-contact">ติดต่อ: pcs.gmplus@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="bottom-cta">
+      <div class="container">
+        <h2>พร้อมใช้งาน JHCIS Manager แล้วหรือยังครับ?</h2>
+        <a data-download class="btn-cta is-soon" aria-disabled="true"><span data-download-text>เร็ว ๆ นี้</span></a>
+        <p class="download-count" data-download-count hidden></p>
+<p class="download-count" data-install-count hidden></p>
+        <p class="cta-meta">ใช้กับ Windows 10 และ 11 (64 บิต)</p>
+        <p class="version-badge" data-version-badge></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>พัฒนาโดย โปรคอมมีเดีย (procommedia.com)</p>
+      <p>พัฒนาขึ้นโดยอิสระ ไม่ใช่ซอฟต์แวร์ทางการของกระทรวงสาธารณสุข JHCIS เป็นผลงานของสำนักงานปลัดกระทรวงสาธารณสุข</p>
+      <p class="footer-links">
+        <a href="https://github.com/arayangpiwat/jhcis-manager-release/releases/tag/mysql-5.6.45-source">ซอร์สโค้ด MySQL (GPLv2)</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. สลับภาพหน้าจอโปรแกรม + จัดการกรณีไม่มีไฟล์รูป
+      var heroShot = document.getElementById('hero-shot');
+      var shotPlaceholder = document.getElementById('shot-placeholder');
+      var shotPlaceholderTitle = document.getElementById('shot-placeholder-title');
+      var shotPlaceholderFile = document.getElementById('shot-placeholder-file');
+      var shotTabs = document.querySelectorAll('.shot-tab');
+
+      function showShotPlaceholder(label, file) {
+        heroShot.style.display = 'none';
+        shotPlaceholderTitle.textContent = 'ภาพหน้าจอโปรแกรม: ' + label;
+        shotPlaceholderFile.textContent = file + ' (916 × 566)';
+        shotPlaceholder.style.display = 'block';
+      }
+
+      function showShotImage() {
+        shotPlaceholder.style.display = 'none';
+        heroShot.style.display = 'block';
+      }
+
+      heroShot.addEventListener('error', function () {
+        showShotPlaceholder(
+          heroShot.getAttribute('data-label') || 'หน้าติดตั้ง',
+          heroShot.getAttribute('data-file') || heroShot.getAttribute('src')
+        );
+      });
+
+      heroShot.addEventListener('load', function () {
+        showShotImage();
+      });
+
+      if (heroShot.complete && heroShot.naturalWidth === 0) {
+        showShotPlaceholder(
+          heroShot.getAttribute('data-label') || 'หน้าติดตั้ง',
+          heroShot.getAttribute('data-file') || heroShot.getAttribute('src')
+        );
+      }
+
+      shotTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          shotTabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+
+          var src = tab.getAttribute('data-src');
+          var label = tab.getAttribute('data-label');
+
+          heroShot.setAttribute('data-label', label);
+          heroShot.setAttribute('data-file', src);
+          shotPlaceholder.style.display = 'none';
+          heroShot.style.display = 'block';
+          heroShot.src = src;
+        });
+      });
+
+      // 2. จัดการรูป avatar ผู้พัฒนาถ้ายังไม่มีไฟล์
+      var devAvatar = document.getElementById('dev-avatar');
+      var avatarFallback = document.getElementById('avatar-fallback');
+
+      function showAvatarFallback() {
+        devAvatar.style.display = 'none';
+        avatarFallback.style.display = 'block';
+      }
+
+      devAvatar.addEventListener('error', showAvatarFallback);
+      if (devAvatar.complete && devAvatar.naturalWidth === 0) {
+        showAvatarFallback();
+      }
+
+      // 3. FAQ เปิด-ปิดได้
+      var faqButtons = document.querySelectorAll('.faq-question');
+      faqButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.parentElement;
+          var isOpen = item.classList.contains('open');
+          item.classList.toggle('open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      function showCount(where, before, number, after) {
+        if (number < 1) return;
+        document.querySelectorAll(where).forEach(function (line) {
+          line.textContent = before + number.toLocaleString('en-US') + after;
+          line.hidden = false;
+        });
+      }
+
+      // ยอดดาวน์โหลดและวันที่เผยแพร่ จาก GitHub
+      // ดาวน์โหลด: เฉพาะไฟล์ Setup (คนกดโหลด) รวมทุกรุ่น ไม่นับไฟล์ Update · ติดตั้ง: แอปโหลด installed.txt 1 ครั้งต่อเครื่อง
+      function showReleaseInfo(version) {
+        fetch('https://api.github.com/repos/arayangpiwat/jhcis-manager-release/releases?per_page=100')
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (releases) {
+            var total = 0;
+            var machines = 0;
+            var published = null;
+            releases.forEach(function (release) {
+              if (release.tag_name === 'v' + version) published = release.published_at;
+              release.assets.forEach(function (file) {
+                if (file.name === 'JHCIS-Manager-Setup.exe') total += file.download_count;
+                // หัก 1 เพราะ GitHub นับไป 1 ตั้งแต่ตอนอัปโหลด ก่อนมีเครื่องไหนติดตั้ง
+                if (release.tag_name === 'install-count' && file.name === 'installed.txt') machines = file.download_count - 1;
+              });
+            });
+            if (published) {
+              var day = new Date(published).toLocaleDateString('th-TH-u-ca-buddhist', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok' }).replace(/พ\.ศ\.\s*/, '');
+              versionBadges.forEach(function (badge) {
+                badge.textContent = 'รุ่นล่าสุด ' + version + ' · เผยแพร่ ' + day;
+              });
+            }
+            showCount('[data-download-count]', 'ดาวน์โหลดแล้ว ', total, ' ครั้ง');
+            showCount('[data-install-count]', 'มีผู้ติดตั้งใช้งานแล้ว ', machines, ' เครื่อง');
+          })
+          .catch(function () {});
+      }
+
+      // 4. อ่านเลขรุ่นล่าสุดจาก /update/version.txt (บรรทัดที่ขึ้นต้นด้วย version=)
+      var versionBadges = document.querySelectorAll('[data-version-badge]');
+      fetch('/update/version.txt', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then(function (text) {
+          var lines = text.split(/\r?\n/);
+          var found = null;
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            if (line.toLowerCase().indexOf('version=') === 0) {
+              found = line.slice('version='.length).trim();
+              break;
+            }
+          }
+          if (found) {
+            // มี version.txt แปลว่าปล่อยรุ่นแล้ว ปุ่มดาวน์โหลดจึงเปิดเอง
+            document.querySelectorAll('[data-download]').forEach(function (link) {
+              link.href = 'https://github.com/arayangpiwat/jhcis-manager-release/releases/latest/download/JHCIS-Manager-Setup.exe';
+              link.classList.remove('is-soon');
+              link.removeAttribute('aria-disabled');
+              link.querySelector('[data-download-text]').textContent = 'ดาวน์โหลดฟรี';
+            });
+            showReleaseInfo(found);
+            versionBadges.forEach(function (badge) {
+              badge.textContent = 'รุ่นล่าสุด ' + found;
+              badge.style.display = 'block';
+            });
+          }
+        })
+        .catch(function () {
+          // อ่านไม่ได้ให้ซ่อนไปเลย
+          versionBadges.forEach(function (badge) {
+            badge.style.display = 'none';
+          });
+        });
+    })();
+  </script>
+</body>
 </html>
