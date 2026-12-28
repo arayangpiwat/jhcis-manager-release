@@ -204,15 +204,10 @@
       cursor: default;
     }
 
-    .cta-zip {
+    .cta-tip {
       margin-top: 10px;
       font-size: 0.95rem;
       color: var(--text-muted);
-    }
-
-    .cta-zip a {
-      color: var(--primary);
-      font-weight: 600;
     }
 
     .cta-meta {
@@ -849,7 +844,7 @@
             “อยากทำอะไรกับ J ก็เชิญได้เลยตามสบาย 🎵 สำรองข้อมูลก่อนทุกครั้งนะครับ”
           </div>
           <a data-download class="btn-cta is-soon" aria-disabled="true"><span data-download-text>เร็ว ๆ นี้</span></a>
-          <p class="cta-zip" data-zip hidden>เบราว์เซอร์ไม่ให้โหลด? <a href="#">โหลดแบบ .zip</a> แล้วแตกไฟล์ก่อนติดตั้ง</p>
+          <p class="cta-tip">แนะนำให้โหลดด้วย Chrome</p>
           <p class="download-count" data-download-count hidden></p>
 <p class="download-count" data-install-count hidden></p>
           <p class="cta-meta">ใช้กับ Windows 10 และ 11 (64 บิต)</p>
@@ -1113,7 +1108,7 @@
       <div class="container">
         <h2>พร้อมใช้งาน JHCIS Manager แล้วหรือยังครับ?</h2>
         <a data-download class="btn-cta is-soon" aria-disabled="true"><span data-download-text>เร็ว ๆ นี้</span></a>
-        <p class="cta-zip" data-zip hidden>เบราว์เซอร์ไม่ให้โหลด? <a href="#">โหลดแบบ .zip</a> แล้วแตกไฟล์ก่อนติดตั้ง</p>
+        <p class="cta-tip">แนะนำให้โหลดด้วย Chrome</p>
         <p class="download-count" data-download-count hidden></p>
 <p class="download-count" data-install-count hidden></p>
         <p class="cta-meta">ใช้กับ Windows 10 และ 11 (64 บิต)</p>
@@ -1235,16 +1230,8 @@
             var published = null;
             releases.forEach(function (release) {
               if (release.tag_name === 'v' + version) published = release.published_at;
-              var hasZip = release.assets.some(function (file) { return file.name === 'JHCIS-Manager-Setup.zip'; });
-              // ลิงก์ .zip ขึ้นเฉพาะเมื่อรุ่นนี้มีไฟล์ .zip อยู่จริง
-              if (release.tag_name === 'v' + version && hasZip) {
-                document.querySelectorAll('[data-zip]').forEach(function (line) {
-                  line.querySelector('a').href = 'https://github.com/arayangpiwat/jhcis-manager-release/releases/download/v' + version + '/JHCIS-Manager-Setup.zip';
-                  line.hidden = false;
-                });
-              }
               release.assets.forEach(function (file) {
-                if (file.name === 'JHCIS-Manager-Setup.exe' || file.name === 'JHCIS-Manager-Setup.zip') total += file.download_count;
+                if (file.name === 'JHCIS-Manager-Setup.exe') total += file.download_count;
                 // หัก 1 เพราะ GitHub นับไป 1 ตั้งแต่ตอนอัปโหลด ก่อนมีเครื่องไหนติดตั้ง
                 if (release.tag_name === 'install-count' && file.name === 'installed.txt') machines = file.download_count - 1;
               });
