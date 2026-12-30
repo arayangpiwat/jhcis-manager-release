@@ -1,7 +1,7 @@
-version=0.9.8
-url=https://github.com/arayangpiwat/jhcis-manager-release/releases/download/v0.9.8/JHCIS-Manager-Update.exe
-size=9014451
-sha256=3570cf9ddb2fd9f80051fd5b8f4b1db74893ed9054cbbf25e54dcaf2bc6267ed
+version=0.9.9
+url=https://github.com/arayangpiwat/jhcis-manager-release/releases/download/v0.9.9/JHCIS-Manager-Update.exe
+size=9017298
+sha256=4bd566b7c36667c3b83e2c9d9f355941691493d71f6986d0db1b93b908b99a5c
 count=https://github.com/arayangpiwat/jhcis-manager-release/releases/download/install-count/installed.txt
-note=แก้บั๊ก J เครื่อง Client เปิดไม่ขึ้นหลังติดตั้ง และเพิ่มปุ่มถอน Java รุ่นอื่น
-sign=MfbQZDYbDsBTsxW3Ii0wQ3oO8vGAj2vt1iUfaQXTld3aCgG8qWudceKYOCIAZWy57PSALgoG7afaCHZOsXZ6trBv6DlBRVFKGfRHf6kspG03IdU4tyWm9IjKtEcbj9h1h/B6Ta8q0JZABNg695IHc3Yr7mvfgqI38j3o5DZf9J+A3Xh2EyKcvKYN/C7ofslyqa58oaCtB98LIRDlRe5wvMbVSCR7L1F29fTh0Mb+Tw0K8+SMsqS/IMZIL/shrESA+4US7QgUr9TajY/34XOzODNdiKrEqdFvJK+ZqwJ8rRSmau1PCSrMWYfW+VEqmHD4LMNvrfdpZw/8Wx824C+aShiSBm56KQZGR8vG+zuTbCGp3WniHwPz+6i80/zwEGMCJdX+gErsT906hpPiGCueipyW0zbP9FX9ytVm7kXM6AXmxKeH4xGgsEJ1/LVYfNhPt5ugQU0gdfvCOmJ20ZIETYauXxrTohWJ46PVdJVu8HLEW19JttpWfb9kyTTDkLsY
+note=หน้าถอนตรวจให้ว่ามีข้อมูลคนไข้จริงไหม เครื่อง Client ถอนได้เลย ไม่เตือนผิดอีก
+sign=lFjCsc2EDNEYbaDYSXASMbK2LPujfGxCnrcXkkVwPDRjtwbTjQvZN8S6lSjz0QjCsv51XGL5d9hrVxMJI2ecr+m78AlItRxdcVxBdyuh0Urc4Xh9pIvHYkrH4Rn3j4IWMfd/IQrVi5COIX3/Vv9um7xyhqTL6PWYGkbzEMYJgOuu2U8aMa6dG1WVE02BfHXb6ofadaYNY/zRBrNLGXkVl6ufQFk9xAL0Q0qwQyZ2lfz24zv8LByCdSOsWZFzOuNFelSCKmGbFzzH+ujc8Xk30dj5oka7xIFS+BIYEE07lza9nHpCbvTymR/NH/6DgW2/ssK0+4hI5tFuGduiYT92Imy7oorF+Y67swh/MX21bbvNyfGkI1agQUBJN51qj0vT6z2NTgIgyEXbPgs1g5p7Qwz6jK+U4JF1HiQYbVvrql/PFiHYo7/e2eeWnk8nutDhTsxq+33uPeCoRnto+sZCMTcoccOLmhpsGUbIGZSI2JZw+FxY5VZwrHYYwKLdh05j
