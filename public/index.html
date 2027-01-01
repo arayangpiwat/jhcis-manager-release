@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JHCIS Manager — ช่วยติดตั้ง ถอน และสำรองข้อมูล J ให้ง่ายในไม่กี่คลิก</title>
-  <meta name="description" content="โปรแกรม Windows ตัวเล็ก แจกฟรี ช่วยติดตั้ง ถอน สำรอง และตรวจเครื่องสำหรับ JHCIS จบในไม่กี่คลิก">
+  <title>JHCIS Manager (J Manager) โปรแกรมช่วยติดตั้ง ถอน สำรอง JHCIS ฟรี</title>
+  <meta name="description" content="โปรแกรมฟรีสำหรับ รพ.สต. ช่วยลง JHCIS ถอนให้หมด สำรองข้อมูล และตรวจเครื่อง ใช้กับ Windows 10 และ 11">
+  <link rel="canonical" href="https://jmanager.procommedia.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jmanager.procommedia.com/">
+  <meta property="og:title" content="JHCIS Manager (J Manager) โปรแกรมช่วยติดตั้ง ถอน สำรอง JHCIS ฟรี">
+  <meta property="og:description" content="โปรแกรมฟรีสำหรับ รพ.สต. ช่วยลง JHCIS ถอนให้หมด สำรองข้อมูล และตรวจเครื่อง ใช้กับ Windows 10 และ 11">
+  <meta property="og:image" content="https://jmanager.procommedia.com/img/home.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -938,6 +944,12 @@
       font-weight: 600;
     }
 
+    .dev-org a,
+    .site-footer p a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
     .dev-contact {
       display: inline-block;
       color: var(--primary);
@@ -1075,7 +1087,7 @@
         <div>
           <span class="hero-tagline">โปรแกรมแจกฟรี สำหรับ Windows</span>
           <h1>JHCIS Manager</h1>
-          <p class="hero-lead">ช่วยติดตั้ง ถอน สำรอง และตรวจเครื่องสำหรับ JHCIS ให้จบในไม่กี่คลิก</p>
+          <p class="hero-lead">หรือที่เรียกกันว่า J Manager ตัวช่วยดูแลโปรแกรม J ช่วยติดตั้ง ถอน สำรอง และตรวจเครื่องสำหรับ JHCIS ให้จบในไม่กี่คลิก</p>
           <div class="hero-motto">
             “อยากทำอะไรกับ J ก็เชิญได้เลยตามสบาย 🎵 สำรองข้อมูลก่อนทุกครั้งนะครับ”
           </div>
@@ -1275,6 +1287,26 @@
         <div class="faq-list">
           <div class="faq-item">
             <button type="button" class="faq-question" aria-expanded="false">
+              <span>วิธีลง JHCIS ทำยังไง?</span>
+              <span class="faq-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="faq-answer">
+              เปิด JHCIS Manager ดูหน้าแรกก่อนว่าเครื่องพร้อมไหม แล้วไปหน้าติดตั้ง เลือกว่าเป็นเครื่องแม่ (Server) หรือเครื่องลูก (Client) โปรแกรมจะโหลดไฟล์ J จากเว็บกระทรวงให้เอง
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ลง J ไม่ผ่าน ขึ้น error แก้ยังไง?</span>
+              <span class="faq-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="faq-answer">
+              ที่เจอบ่อยคือถอนของเดิมไม่หมด ให้สำรองข้อมูลก่อน แล้วใช้หน้าถอนของโปรแกรมถอนให้หมด ดูหน้าแรกว่าเครื่องยังขาดอะไร จากนั้นค่อยติดตั้งใหม่
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
               <span>เสียเงินไหม?</span>
               <span class="faq-arrow" aria-hidden="true">⌄</span>
             </button>
@@ -1327,7 +1359,7 @@
           </div>
           <div class="dev-info">
             <h3>จักรพันธ์ อารยางภิวัฒน์</h3>
-            <p class="dev-org">โปรคอมมีเดีย · procommedia.com</p>
+            <p class="dev-org">โปรคอมมีเดีย · <a href="https://procommedia.com/">procommedia.com</a></p>
             <p>“อดีตไอทีสาธารณสุขที่อยู่กับ J มาตั้งแต่ยุค Access จนถึงยุค AI ผ่านร้อนผ่านหนาวกับการลง J แก้ J มานับไม่ถ้วน”</p>
             <a href="mailto:pcs.gmplus@gmail.com" class="dev-contact">ติดต่อ: pcs.gmplus@gmail.com</a>
           </div>
@@ -1353,7 +1385,7 @@
   <!-- 10. Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>พัฒนาโดย โปรคอมมีเดีย (procommedia.com)</p>
+      <p>พัฒนาโดย โปรคอมมีเดีย (<a href="https://procommedia.com/">procommedia.com</a>)</p>
       <p>พัฒนาขึ้นโดยอิสระ ไม่ใช่ซอฟต์แวร์ทางการของกระทรวงสาธารณสุข JHCIS เป็นผลงานของสำนักงานปลัดกระทรวงสาธารณสุข</p>
       <p class="footer-links">
         <a href="https://github.com/arayangpiwat/jhcis-manager-release/releases/tag/mysql-5.6.45-source">ซอร์สโค้ด MySQL (GPLv2)</a>
